@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2013
 VisualStudioVersion = 12.0.30501.0
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Projet IHM2", "Projet IHM2\Projet IHM2.csproj", "{0D04AB68-18A1-4B49-A025-CCD273C42656}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "matix", "matix\matix.csproj", "{0D04AB68-18A1-4B49-A025-CCD273C42656}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

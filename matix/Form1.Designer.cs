@@ -1,4 +1,4 @@
-﻿namespace Projet_IHM2
+﻿namespace matix
 {
     partial class Form1
     {
