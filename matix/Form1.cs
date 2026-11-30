@@ -3,7 +3,7 @@ using System.Data;
 using System.Data.OleDb;
 using System.Windows.Forms;
 
-namespace Projet_IHM2
+namespace matix
 {
     public partial class Form1 : Form
     {

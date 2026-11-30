@@ -4,7 +4,7 @@
 
 **matix** (contraction de *matières*) est une petite application de bureau Windows Forms (C# / .NET Framework 4.5) qui gère la liste des matières enseignées dans un lycée. Elle se connecte à une base Microsoft Access (`Lycee2012.accdb`) et permet de consulter, filtrer, ajouter, modifier et supprimer des matières.
 
-Le projet était jusqu'ici nommé *Projet IHM2* : c'est un exercice d'interface homme-machine (IHM) sur l'accès aux données avec ADO.NET / OLE DB.
+Le projet était jusqu'ici nommé *Projet IHM2* (solution, dossier, projet, namespace et exécutable portent désormais le nom `matix`) : c'est un exercice d'interface homme-machine (IHM) sur l'accès aux données avec ADO.NET / OLE DB.
 
 ## Fonctionnalités
 
@@ -45,7 +45,7 @@ La base est cherchée dans le dossier d'exécution (`bin/Debug` ou `bin/x64/Debu
 
 ## Lancer le projet
 
-1. Ouvrir `Solution IHM2.sln` dans Visual Studio.
+1. Ouvrir `matix.sln` dans Visual Studio.
 2. Choisir la configuration `Debug` (`Any CPU` ou `x64` selon le moteur Access installé).
 3. Lancer avec **F5**.
 
@@ -53,19 +53,20 @@ La base est cherchée dans le dossier d'exécution (`bin/Debug` ou `bin/x64/Debu
 
 ```
 .
-├── Solution IHM2.sln
-└── Projet IHM2/
+├── matix.sln
+└── matix/
     ├── Program.cs           # point d'entrée
     ├── Form1.cs             # logique : connexion, requêtes SQL, événements
     ├── Form1.Designer.cs    # description de l'interface
     ├── Form1.resx
     ├── App.config
     ├── Lycee2012.accdb      # base de données Access
-    └── Projet IHM2.csproj
+    └── matix.csproj
 ```
 
 ## Limites connues
 
+- Les dossiers `bin/` et `obj/` versionnés contiennent encore d'anciens fichiers compilés nommés `Projet IHM2.*` ; la prochaine compilation produira `matix.exe` à côté, ces anciens fichiers peuvent ensuite être supprimés.
 - Le dossier `Properties/` (`AssemblyInfo.cs`, `Resources`, `Settings`) référencé par le `.csproj` n'est pas versionné : il faut le recréer pour compiler.
 - La requête de suppression (`btnSupprimer_Click`) est mal formée et échoue.
 - Les requêtes SQL sont construites par concaténation de chaînes (risque d'injection SQL) ; des requêtes paramétrées seraient préférables.

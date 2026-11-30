@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Projet_IHM2
+namespace matix
 {
     static class Program
     {
