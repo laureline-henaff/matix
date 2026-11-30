@@ -56,6 +56,7 @@ La base est cherchée dans le dossier d'exécution (`bin/Debug` ou `bin/x64/Debu
 ├── .gitignore
 ├── matix.sln
 └── matix/
+    ├── Properties/          # infos d'assembly, ressources et paramètres
     ├── Program.cs           # point d'entrée
     ├── Form1.cs             # logique : connexion, requêtes SQL, événements
     ├── Form1.Designer.cs    # description de l'interface
@@ -69,7 +70,6 @@ Les dossiers `bin/` et `obj/` sont générés à la compilation et ignorés par 
 
 ## Limites connues
 
-- Le dossier `Properties/` (`AssemblyInfo.cs`, `Resources`, `Settings`) référencé par le `.csproj` n'est pas versionné : il faut le recréer pour compiler.
 - La requête de suppression (`btnSupprimer_Click`) est mal formée et échoue.
 - Les requêtes SQL sont construites par concaténation de chaînes (risque d'injection SQL) ; des requêtes paramétrées seraient préférables.
 - Les codes sont complétés à 3 caractères (`PadRight(3)`) alors que la sélection découpe la ligne en supposant 5 caractères (`Substring(0, 5)` / `Substring(8)`) : pour un code de moins de 5 caractères, la zone *Modifier* reçoit un code et un libellé erronés.
