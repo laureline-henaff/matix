@@ -16,7 +16,7 @@ L'unique fenêtre, *Gestion des matières*, regroupe :
 | **Filtre** | Filtre la liste en direct sur le début du code matière (`LIKE 'xxx%'`). |
 | **Ajouter** | Insère une matière (code mis en majuscules automatiquement + libellé). |
 | **Modifier** | Met à jour le libellé de la matière sélectionnée. |
-| **Supprimer** | Supprime la matière sélectionnée. |
+| **Supprimer** | Supprime la matière sélectionnée, après confirmation (« Non » par défaut). |
 | **Quitter** | Ferme l'application et la connexion à la base. |
 
 ## Base de données

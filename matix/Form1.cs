@@ -212,6 +212,8 @@ namespace matix
             String msg;
             String req;             // requête SQL du type DELETE
             OleDbCommand cmd;       // la commande à exécuter
+            String code;            // code de la matière à supprimer
+            String libelle;         // libellé de la matière à supprimer
 
             if (this.listBoxMatieres.SelectedIndex < 0)
             {
@@ -220,13 +222,25 @@ namespace matix
             }
             else
             {
+                // la ligne sélectionnée a la forme "CODE  - Libellé" (voir afficherDonnees)
+                code = this.listBoxMatieres.Text.Substring(0, 5).Trim();
+                libelle = this.listBoxMatieres.Text.Substring(8);
+
+                // demande de confirmation : la suppression est définitive
+                // le bouton par défaut est "Non" pour qu'un appui trop rapide sur Entrée ne supprime rien
+                msg = "Voulez-vous vraiment supprimer la matière suivante ?\r\r" + code + " - " + libelle;
+                if (MessageBox.Show(msg, "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                                    MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                {
+                    return;     // suppression annulée
+                }
+
                 // construction de la requête de suppression
-                // le code de la matière à supprimer est dans les 5 premiers caractères de la ligne sélectionnée
                 req = "DELETE FROM Matieres WHERE CodeMatiere = ?";
                 try
                 {
                     cmd = new OleDbCommand(req, cnx);           // prépare la requête
-                    cmd.Parameters.AddWithValue("@code", this.listBoxMatieres.Text.Substring(0, 5).Trim());
+                    cmd.Parameters.AddWithValue("@code", code);
                     cmd.ExecuteNonQuery();                      // exécute la requête 
                     afficherDonnees();                          // affiche les données (avec une ligne en moins)
                 }
