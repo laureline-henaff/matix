@@ -68,8 +68,8 @@ La base est cherchée dans le dossier d'exécution (`bin/Debug` ou `bin/x64/Debu
 
 Les dossiers `bin/` et `obj/` sont générés à la compilation et ignorés par Git (voir `.gitignore`).
 
-## Limites connues
+## Accès aux données
 
-- La requête de suppression (`btnSupprimer_Click`) est mal formée et échoue.
-- Les requêtes SQL sont construites par concaténation de chaînes (risque d'injection SQL) ; des requêtes paramétrées seraient préférables.
-- Les codes sont complétés à 3 caractères (`PadRight(3)`) alors que la sélection découpe la ligne en supposant 5 caractères (`Substring(0, 5)` / `Substring(8)`) : pour un code de moins de 5 caractères, la zone *Modifier* reçoit un code et un libellé erronés.
+Toutes les requêtes (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) sont **paramétrées** : les valeurs saisies sont transmises via des paramètres `?` (`OleDbCommand.Parameters`) et ne sont jamais concaténées dans le texte SQL, ce qui protège contre les injections SQL et gère naturellement les apostrophes (*« Economie d'entreprise »*).
+
+Dans la liste, chaque ligne a la forme `CODE  - Libellé` : le code est complété à 5 caractères (taille du champ `CodeMatiere`), ce qui permet de retrouver le code (caractères 0 à 4) et le libellé (à partir du caractère 8) de la ligne sélectionnée.

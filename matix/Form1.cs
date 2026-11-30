@@ -78,15 +78,17 @@ namespace matix
         private void afficherDonnees()
         {
             // requête SQL de sélection des données
+            // le ? est un paramètre : sa valeur est transmise à part et n'est jamais collée dans le texte de la requête,
+            // ce qui empêche les injections SQL (et évite d'avoir à doubler les apostrophes)
             String req;
-            req = "SELECT * FROM Matieres WHERE CodeMatiere LIKE '";
-            req += this.txtFiltreCode.Text + "%' ORDER BY CodeMatiere";
+            req = "SELECT * FROM Matieres WHERE CodeMatiere LIKE ? ORDER BY CodeMatiere";
             OleDbDataAdapter cmd;                           // la source de données (correspond à la connexion et à la requête SELECT)
             DataTable jdd;                                  // les données résultant de la requête SELECT(jdd = Jeu De Données)
             String uneLigne;                                // une ligne de texte à ajouter à la collection listBoxMatieres.Items
 
             this.listBoxMatieres.Items.Clear();             // efface le contenu de la collection listBoxMatieres
             cmd = new OleDbDataAdapter(req, cnx);           // préparation de la source de données
+            cmd.SelectCommand.Parameters.AddWithValue("@filtre", this.txtFiltreCode.Text + "%");    // valeur du paramètre ?
             jdd = new DataTable("Matières");                // on donne un nom significatif à l'objet DataTable
             cmd.Fill(jdd);                                  // exécution de la requête et récupération des données
 
@@ -97,7 +99,9 @@ namespace matix
                 // traitement de l'enregistrement : ajout d'une ligne de texte dans la collection d'éléements de listBoxMatieres
                 // unEnreg["CodeMatiere"] désigne la colonne CodeMatiere dans l'enregistrement courant du unEnreg
                 // PadRight complète le code matière avec des espaces à droite pour le mettre à une longueur de 5 caractères
-                uneLigne = Convert.ToString(unEnreg["CodeMatiere"]).PadRight(3, ' ');
+                // (la taille du champ CodeMatiere) : chaque ligne a ainsi la forme "CODE  - Libellé",
+                // le code occupe les caractères 0 à 4 et le libellé commence au caractère 8
+                uneLigne = Convert.ToString(unEnreg["CodeMatiere"]).PadRight(5, ' ');
                 uneLigne = uneLigne + " - " + Convert.ToString(unEnreg["LibelleMatiere"]);
                 this.listBoxMatieres.Items.Add(uneLigne);
             }
@@ -127,13 +131,14 @@ namespace matix
             else
             {
                 // construction de la requête d'insertion
-                req = "INSERT INTO Matieres(CodeMatiere, LibelleMatiere) VALUES";
-                req += "('" + this.txtAjoutCode.Text.ToUpper() + "'";
-                req += ",'" + this.txtAjoutLibelle.Text.Replace("'", "''") + "')";
+                // avec OleDb, les paramètres ? sont remplis dans l'ordre où on les ajoute
+                req = "INSERT INTO Matieres(CodeMatiere, LibelleMatiere) VALUES (?, ?)";
 
                 try
                 {
                     cmd = new OleDbCommand(req, cnx);               // prépare la requête
+                    cmd.Parameters.AddWithValue("@code", this.txtAjoutCode.Text.ToUpper());
+                    cmd.Parameters.AddWithValue("@libelle", this.txtAjoutLibelle.Text);
                     cmd.ExecuteNonQuery();                          // exécute la requête
                     afficherDonnees();                              // affiche les données (avec une ligne en plus et un nouveau tri)
                 }
@@ -149,8 +154,22 @@ namespace matix
         // cette fonction s'exécute lorsqu'on sélectionne une nouvelle ligne dans le contrôle listBoxMatieres
         private void listBoxMatieres_SelectedIndexChanged(object sender, EventArgs e)
         {
-            this.txtModifCode.Text = this.listBoxMatieres.Text.Substring(0, 5);
-            this.txtModifLibelle.Text = this.listBoxMatieres.Text.Substring(8, this.listBoxMatieres.Text.Length - 8);
+            String ligne;
+
+            // aucune ligne sélectionnée (liste vide ou en cours de rechargement) : on vide la zone Modifier
+            if (this.listBoxMatieres.SelectedIndex < 0)
+            {
+                this.txtModifCode.Text = "";
+                this.txtModifLibelle.Text = "";
+                return;
+            }
+
+            // la ligne a la forme "CODE  - Libellé" (voir afficherDonnees) :
+            // le code est dans les 5 premiers caractères (Trim retire les espaces de complément)
+            // et le libellé commence après "CODE  - ", soit au caractère 8
+            ligne = this.listBoxMatieres.Text;
+            this.txtModifCode.Text = ligne.Substring(0, 5).Trim();
+            this.txtModifLibelle.Text = ligne.Substring(8);
         }
 
         // cette fonction s'exécute lors d'un clic sur le bouton btnModifier
@@ -168,12 +187,13 @@ namespace matix
             else
             {
                 // construction de la requête de mise à jour
-                req = "UPDATE Matieres";
-                req += " set LibelleMatiere = '" + this.txtModifLibelle.Text.Replace("'", "''") + "'";
-                req += " WHERE CodeMatiere = '" + this.txtModifCode.Text + "'";
+                // avec OleDb, les paramètres ? sont remplis dans l'ordre où on les ajoute
+                req = "UPDATE Matieres SET LibelleMatiere = ? WHERE CodeMatiere = ?";
                 try
                 {
                     cmd = new OleDbCommand(req, cnx);           // prépare la requête
+                    cmd.Parameters.AddWithValue("@libelle", this.txtModifLibelle.Text);
+                    cmd.Parameters.AddWithValue("@code", this.txtModifCode.Text);
                     cmd.ExecuteNonQuery();                      // exécute la requête 
                     afficherDonnees();                          // affiche les données ( avec une ligne de plus et un nouveau tri)
                 }
@@ -190,10 +210,10 @@ namespace matix
         private void btnSupprimer_Click(object sender, EventArgs e)
         {
             String msg;
-            String req;             // requête SQL du type UPDATE
+            String req;             // requête SQL du type DELETE
             OleDbCommand cmd;       // la commande à exécuter
 
-            if (this.listBoxMatieres.Text == "")
+            if (this.listBoxMatieres.SelectedIndex < 0)
             {
                 msg = "Il faut sélectionner un enregistrement";
                 MessageBox.Show(msg, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
@@ -201,14 +221,14 @@ namespace matix
             else
             {
                 // construction de la requête de suppression
-                req = "DELETE FROM Matieres WHERE CodeMatiere = " + this.listBoxMatieres.Text.Substring(0, 5).Trim() + "'";
-                req += " set LibelleMatiere = '" + this.txtModifLibelle.Text + "'";
-                req += " WHERE CodeMatiere = '" + this.txtModifCode.Text + "'";
+                // le code de la matière à supprimer est dans les 5 premiers caractères de la ligne sélectionnée
+                req = "DELETE FROM Matieres WHERE CodeMatiere = ?";
                 try
                 {
                     cmd = new OleDbCommand(req, cnx);           // prépare la requête
+                    cmd.Parameters.AddWithValue("@code", this.listBoxMatieres.Text.Substring(0, 5).Trim());
                     cmd.ExecuteNonQuery();                      // exécute la requête 
-                    afficherDonnees();                          // affiche les données ( avec une ligne de plus et un nouveau tri)
+                    afficherDonnees();                          // affiche les données (avec une ligne en moins)
                 }
                 catch (Exception ex)
                 {
