@@ -34,7 +34,7 @@ Chaîne de connexion utilisée :
 Provider=Microsoft.ACE.OLEDB.12.0;Data Source=Lycee2012.accdb;
 ```
 
-La base est cherchée dans le dossier d'exécution (`bin/Debug` ou `bin/x64/Debug`), où une copie est déjà présente.
+La base est cherchée dans le dossier d'exécution (`bin/Debug` ou `bin/x64/Debug`). Le fichier de référence est `matix/Lycee2012.accdb` : il y est copié à chaque compilation s'il est plus récent que la copie existante (`PreserveNewest`). Les modifications faites en lançant l'application ne touchent donc que la copie dans `bin/`, qui n'est pas versionnée.
 
 ## Prérequis
 
@@ -53,6 +53,7 @@ La base est cherchée dans le dossier d'exécution (`bin/Debug` ou `bin/x64/Debu
 
 ```
 .
+├── .gitignore
 ├── matix.sln
 └── matix/
     ├── Program.cs           # point d'entrée
@@ -64,9 +65,10 @@ La base est cherchée dans le dossier d'exécution (`bin/Debug` ou `bin/x64/Debu
     └── matix.csproj
 ```
 
+Les dossiers `bin/` et `obj/` sont générés à la compilation et ignorés par Git (voir `.gitignore`).
+
 ## Limites connues
 
-- Les dossiers `bin/` et `obj/` versionnés contiennent encore d'anciens fichiers compilés nommés `Projet IHM2.*` ; la prochaine compilation produira `matix.exe` à côté, ces anciens fichiers peuvent ensuite être supprimés.
 - Le dossier `Properties/` (`AssemblyInfo.cs`, `Resources`, `Settings`) référencé par le `.csproj` n'est pas versionné : il faut le recréer pour compiler.
 - La requête de suppression (`btnSupprimer_Click`) est mal formée et échoue.
 - Les requêtes SQL sont construites par concaténation de chaînes (risque d'injection SQL) ; des requêtes paramétrées seraient préférables.

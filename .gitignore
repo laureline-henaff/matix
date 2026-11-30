@@ -1,0 +1,23 @@
+# Dossiers de compilation Visual Studio
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Fichiers propres à l'utilisateur / Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vshost.*
+
+# Fichiers temporaires
+*.cache
+*.log
+*.tmp
+
+# Verrou de la base Access (créé tant qu'elle est ouverte)
+*.laccdb
