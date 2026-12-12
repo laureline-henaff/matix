@@ -2,7 +2,7 @@
 
 > Les matières du lycée, en un clic.
 
-**matix** (contraction de *matières*) est une petite application de bureau Windows Forms (C# / .NET Framework 4.5) qui gère la liste des matières enseignées dans un lycée. Elle se connecte à une base Microsoft Access (`Lycee2012.accdb`) et permet de consulter, filtrer, ajouter, modifier et supprimer des matières.
+**matix** (contraction de *matières*) est une petite application de bureau Windows Forms (C# / .NET Framework) qui gère la liste des matières enseignées dans un lycée. Elle se connecte à une base Microsoft Access (`Lycee2012.accdb`) et permet de consulter, filtrer, ajouter, modifier et supprimer des matières.
 
 Le projet était jusqu'ici nommé *Projet IHM2* (solution, dossier, projet, namespace et exécutable portent désormais le nom `matix`) : c'est un exercice d'interface homme-machine (IHM) sur l'accès aux données avec ADO.NET / OLE DB.
 
@@ -36,11 +36,26 @@ Provider=Microsoft.ACE.OLEDB.12.0;Data Source=Lycee2012.accdb;
 
 La base est cherchée dans le dossier d'exécution (`bin/Debug` ou `bin/x64/Debug`). Le fichier de référence est `matix/Lycee2012.accdb` : il y est copié à chaque compilation s'il est plus récent que la copie existante (`PreserveNewest`). Les modifications faites en lançant l'application ne touchent donc que la copie dans `bin/`, qui n'est pas versionnée.
 
+## Versions et automatisation
+
+<!-- readme-sync:start -->
+
+| Tool | Version |
+| --- | --- |
+| .NET Framework (cible) | `v4.5` |
+| Microsoft.NETFramework.ReferenceAssemblies (compilation) | `1.0.3` |
+
+<!-- readme-sync:end -->
+
+La [CI Windows](.github/workflows/build.yml) compile le projet en mode `Release` pour `AnyCPU` et `x64` sur les pull requests et après chaque mise à jour de `main`. Pour vérifier la connexion à la base Access, lancer l’application sous Windows avec le fournisseur OLE DB correspondant à l’architecture choisie.
+
+[Dependabot](.github/dependabot.yml) vérifie chaque semaine les mises à jour NuGet et GitHub Actions.
+
 ## Prérequis
 
 - Windows
 - Visual Studio 2013 ou plus récent
-- .NET Framework 4.5
+- Version de .NET Framework indiquée dans [Versions et automatisation](#versions-et-automatisation)
 - Le moteur **Microsoft Access Database Engine** (fournisseur `Microsoft.ACE.OLEDB.12.0`), dans la même architecture (32 ou 64 bits) que la configuration compilée
 
 ## Lancer le projet
