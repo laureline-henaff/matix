@@ -47,9 +47,9 @@ La base est cherchée dans le dossier d'exécution (`bin/Debug` ou `bin/x64/Debu
 
 <!-- readme-sync:end -->
 
-La [CI Windows](.github/workflows/build.yml) compile le projet en mode `Release` pour `AnyCPU` et `x64` sur les pull requests et après chaque mise à jour de `main`. Pour vérifier la connexion à la base Access, lancer l’application sous Windows avec le fournisseur OLE DB correspondant à l’architecture choisie.
+Le [workflow de mise à jour des dépendances](.github/workflows/dependency-updates.yml) compile le projet sous Windows en mode `Release` pour `AnyCPU` et `x64` sur les pull requests et après chaque mise à jour de `main`. Il utilise aussi Renovate pour vérifier chaque semaine les mises à jour NuGet et GitHub Actions.
 
-Le [workflow de mise à jour des dépendances](.github/workflows/dependency-updates.yml) utilise Renovate pour vérifier chaque semaine les mises à jour NuGet et GitHub Actions.
+Pour vérifier la connexion à la base Access, lancer l’application sous Windows avec le fournisseur OLE DB correspondant à l’architecture choisie.
 
 ## Prérequis
 
