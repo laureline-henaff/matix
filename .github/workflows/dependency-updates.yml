@@ -1,14 +1,14 @@
-name: Mises à jour NuGet et GitHub Actions
+name: Mise à jour des dépendances
 
 on:
   pull_request:
     paths:
-      - '.github/workflows/Mises à jour NuGet et GitHub Actions.yml'
+      - '.github/workflows/dependency-updates.yml'
   push:
     branches:
       - 'main'
     paths:
-      - '.github/workflows/Mises à jour NuGet et GitHub Actions.yml'
+      - '.github/workflows/dependency-updates.yml'
       - '.github/dependabot.yml'
       - '.github/dependabot.yaml'
   schedule:
